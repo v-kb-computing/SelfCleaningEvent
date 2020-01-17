@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29613.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilities", "Project1\Utilities.csproj", "{610331F7-CF6A-48E6-BEE6-82D3C5BE5881}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilities", "Utilities\Utilities.csproj", "{610331F7-CF6A-48E6-BEE6-82D3C5BE5881}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UtilitiesTests", "SelfCleanableCollectionTests\UtilitiesTests.csproj", "{816E064E-A67A-4228-8020-40FA99C81857}"
 EndProject

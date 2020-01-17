@@ -85,7 +85,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Project1\Utilities.csproj">
+    <ProjectReference Include="..\Utilities\Utilities.csproj">
       <Project>{610331f7-cf6a-48e6-bee6-82d3c5be5881}</Project>
       <Name>Utilities</Name>
     </ProjectReference>
