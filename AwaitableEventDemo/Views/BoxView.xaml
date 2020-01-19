@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="AwaitableEventDemo.Views.BoxView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:AwaitableEventDemo"
+             mc:Ignorable="d" 
+             Height="50" Width="80">
+    <Grid Margin="3">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <ProgressBar Grid.Row="0" 
+                     Maximum="{Binding ResponseMaxCount, Mode=OneTime}" 
+                     Value  ="{Binding ResponsePropgress, Mode=OneWay}"/>
+
+        <Rectangle Grid.Row="1">
+            <!--<Rectangle.Style>
+                <Style>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsSelfCleaned}" Value="True">
+                            <Setter Property="Rectangle.Fill" Value="CadetBlue"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsSelfCleaned}" Value="False">
+                            <Setter Property="Rectangle.Fill" Value="Gray"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Rectangle.Style>-->
+        </Rectangle>
+    </Grid>
+</UserControl>
+

@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 using Utilities;
 
-namespace SelfCleanableEventDemo
+namespace SelfCleanableEventDemo.ViewModels
 {
     /// <summary>
     /// Main view model class.
@@ -20,7 +15,7 @@ namespace SelfCleanableEventDemo
     /// On the conttrary, the self-cleanable event handler doesn't register the subscribers's strong references,
     /// so they can be gabarge-collected without having been programmatically unsubscribed. 
     /// </summary>
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel : NotifyPropetyChanged
     {
         #region Fields & Constants
         private int respondingBoxes;
@@ -45,10 +40,6 @@ namespace SelfCleanableEventDemo
         #endregion
 
         #region Events
-        /// <summary>
-        /// Occures to indicated that a property of this instance has changed.
-        /// </summary>
-        public event PropertyChangedEventHandler PropertyChanged;
         /// <summary>
         /// The memory leak provocator. Short-life instances of <see cref="BoxViewModel"/> subcride for this event and never unsubscribe.
         /// The event occures on <see cref="CallEveryOneCommand"/> and reslts in counting all its subscribers (including "dead" ones)
@@ -99,11 +90,7 @@ namespace SelfCleanableEventDemo
         public bool IsSelfCleanable
         {
             get => this.isSelfCleanable;
-            set
-            {
-                this.isSelfCleanable = value;
-                this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelfCleanable)));
-            }
+            set => this.SetProperty(ref this.isSelfCleanable, value);
         }
         /// <summary>
         /// Gets or sets the number of instances, responding to <see cref="CallEveryOne"/> event.
@@ -111,11 +98,7 @@ namespace SelfCleanableEventDemo
         public int RespondingBoxes
         {
             get => this.respondingBoxes;
-            set
-            {
-                this.respondingBoxes = value;
-                this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(RespondingBoxes)));
-            }
+            set => this.SetProperty(ref this.respondingBoxes, value);
         }
         /// <summary>
         /// Short-life view models
@@ -134,7 +117,6 @@ namespace SelfCleanableEventDemo
             };
 
             this.Boxes.Add(newBox);
-
         }
 
         private void OnCallEveryOne()

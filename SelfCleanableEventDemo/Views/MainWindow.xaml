@@ -1,0 +1,36 @@
+﻿<Window x:Class="SelfCleanableEventDemo.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SelfCleanableEventDemo.Views"
+        mc:Ignorable="d"
+        Title="Self-cleanable event demo" Height="450" Width="800"
+        DataContext="{StaticResource MainViewModel}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ItemsControl Grid.Row="0" ItemsSource="{Binding Boxes}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <local:BoxView/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <ToggleButton Content="Self-cleanble" IsChecked="{Binding IsSelfCleanable}" Width="96" ToolTip="Toggles native/selfcleanable behaviour"/>
+            <Button Content="Add box" Command="{Binding AddBoxCommand}" Width="64"/>
+            <Button Content="Call everyone" Command="{Binding CallEveryOneCommand}" Width="128"/>
+            <Label Content="Responding: "/>
+            <Label Content="{Binding RespondingBoxes, Mode=OneWay}" Width="128"/>
+            <Button Content="Clear all" Command="{Binding ClearAllCommand}" Width="96"/>
+        </StackPanel>
+    </Grid>
+</Window>

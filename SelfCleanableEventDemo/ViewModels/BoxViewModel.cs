@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Windows.Input;
+using Utilities;
 
-namespace SelfCleanableEventDemo
+namespace SelfCleanableEventDemo.ViewModels
 {
     /// <summary>
     /// Implements a short-life view model.
