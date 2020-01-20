@@ -1,0 +1,77 @@
+﻿<Button x:Class="Utilities.UI.FunnyControls.EllipseButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Utilities.UI.FunnyControls"
+             xmlns:localAnimations="clr-namespace:Utilities.UI.NotMyCode.Animations"
+             mc:Ignorable="d" 
+             x:Name="_this"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Button.Resources>
+            <RadialGradientBrush x:Key="NormalUp" GradientOrigin="0.5,0.5"
+                                     Center="0.5,0.5"
+                                     RadiusX="0.5" RadiusY="0.5">
+                <RadialGradientBrush.GradientStops>
+                    <GradientStop Color="LightGray" Offset="0" />
+                    <GradientStop Color="LightGray" Offset="0.8" />
+                    <GradientStop Color="Gray" Offset="1.0" />
+                </RadialGradientBrush.GradientStops>
+            </RadialGradientBrush>
+        <RadialGradientBrush x:Key="MouseOverUp" GradientOrigin="0.5,0.5"
+                                     Center="0.5,0.5"
+                                     RadiusX="0.5" RadiusY="0.5">
+            <RadialGradientBrush.GradientStops>
+                <GradientStop Color="LightSkyBlue" Offset="0" />
+                <GradientStop Color="SkyBlue" Offset="0.8" />
+                <GradientStop Color="DeepSkyBlue" Offset="1.0" />
+            </RadialGradientBrush.GradientStops>
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="MousePressed" GradientOrigin="0.5,0.5"
+                                     Center="0.5,0.5"
+                                     RadiusX="0.5" RadiusY="0.5">
+            <RadialGradientBrush.GradientStops>
+                <GradientStop Color="Gray" Offset="0" />
+                <GradientStop Color="Gray" Offset="0.8" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </RadialGradientBrush.GradientStops>
+        </RadialGradientBrush>
+    </Button.Resources>
+    <Button.Template>
+        <ControlTemplate TargetType="Button">
+            <Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal">
+                            <Storyboard>
+                                <localAnimations:BrushAnimation Storyboard.TargetName="backgroundElement" 
+                                                Storyboard.TargetProperty="(Shape.Fill)"
+                                                To="{StaticResource NormalUp}"
+                                                Duration="0:0:0.3"/>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState Name="MouseOver">
+                            <Storyboard>
+                                <localAnimations:BrushAnimation Storyboard.TargetName="backgroundElement" 
+                                                Storyboard.TargetProperty="(Shape.Fill)" 
+                                                To="{StaticResource MouseOverUp}" 
+                                                Duration="0:0:0.3"/>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <Storyboard>
+                                <localAnimations:BrushAnimation Storyboard.TargetName="backgroundElement" 
+                                                Storyboard.TargetProperty="(Shape.Fill)"
+                                                To="{StaticResource MousePressed}" 
+                                                Duration="0:0:0.1"/>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Ellipse x:Name="backgroundElement" Fill="{TemplateBinding Background}" Stroke="DarkGray" />
+                <Label Content ="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+        </ControlTemplate>
+    </Button.Template>
+</Button>

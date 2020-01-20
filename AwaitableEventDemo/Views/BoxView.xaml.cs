@@ -1,6 +1,7 @@
 ﻿using AwaitableEventDemo.ViewModels;
 using System;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace AwaitableEventDemo.Views
@@ -29,11 +30,17 @@ namespace AwaitableEventDemo.Views
             {
                 this.DataContext.StartResponse += (s, e) => Dispatcher.BeginInvoke(new PrimeDelegate(() => this.timer.Start()));
                 this.DataContext.EndResponse   += (s, e) => Dispatcher.BeginInvoke(new PrimeDelegate(() => this.timer.Stop()));
+                switch (DataContext)
+                {
+                    case BoxViewModelSync _: BackgroundEllipse.Stroke = Brushes.DarkOrchid; break;
+                    default:                 BackgroundEllipse.Stroke = Brushes.DarkGreen; break;
+                }
             };
         }
         #endregion
 
         #region Properties
+
         public new BoxViewModelBase DataContext
         {
             get => (BoxViewModelBase)base.DataContext;

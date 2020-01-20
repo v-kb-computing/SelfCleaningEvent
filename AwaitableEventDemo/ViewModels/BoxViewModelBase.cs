@@ -14,6 +14,7 @@ namespace AwaitableEventDemo.ViewModels
     {
         #region Fields & Constants
         private int responsePropgress;
+        private double completeness;
         private readonly AutoResetEvent autoEvent;
         #endregion
 
@@ -48,12 +49,21 @@ namespace AwaitableEventDemo.ViewModels
             set
             {
                 this.SetProperty(ref this.responsePropgress, value);
-                if( this.ResponsePropgress >= this.ResponseMaxCount)
+                this.Completeness = (double)this.ResponsePropgress / this.ResponseMaxCount;
+                if ( this.ResponsePropgress >= this.ResponseMaxCount)
                 {
                     this.EndResponse?.Invoke(this, EventArgs.Empty);
                     this.autoEvent.Set();
                 }
             }
+        }
+        /// <summary>
+        /// Gets or sets normalized progress indicator
+        /// </summary>
+        public double Completeness
+        {
+            get => this.completeness;
+            set => this.SetProperty(ref this.completeness, value);
         }
 
         /// <summary>

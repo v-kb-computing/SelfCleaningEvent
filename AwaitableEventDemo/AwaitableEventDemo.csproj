@@ -59,6 +59,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\BusyWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -69,11 +73,15 @@
     </Compile>
     <Compile Include="ViewModels\BoxViewModelAsync.cs" />
     <Compile Include="ViewModels\BoxViewModelSync.cs" />
+    <Compile Include="Views\BoxTemplateSelector.cs" />
     <Compile Include="Views\BoxView.xaml.cs">
       <DependentUpon>BoxView.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\BoxViewModelBase.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
+    <Compile Include="Views\BusyWindow.xaml.cs">
+      <DependentUpon>BusyWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -106,6 +114,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Utilities.UI\Utilities.UI.csproj">
+      <Project>{1bf853df-605a-4dc4-9dbf-22d64f8f3caa}</Project>
+      <Name>Utilities.UI</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Utilities\Utilities.csproj">
       <Project>{610331f7-cf6a-48e6-bee6-82d3c5be5881}</Project>
       <Name>Utilities</Name>

@@ -9,7 +9,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UtilitiesTests", "SelfClean
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SelfCleanableEventDemo", "SelfCleanableEventDemo\SelfCleanableEventDemo.csproj", "{8935C07B-F80B-4018-BB1A-EE46F45DFC78}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AwaitableEventDemoBroken", "AwaitableEventDemo\AwaitableEventDemo.csproj", "{44A5B308-0870-4268-B6E0-769FD075286D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AwaitableEventDemo", "AwaitableEventDemo\AwaitableEventDemo.csproj", "{44A5B308-0870-4268-B6E0-769FD075286D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilities.UI", "Utilities.UI\Utilities.UI.csproj", "{1BF853DF-605A-4DC4-9DBF-22D64F8F3CAA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{44A5B308-0870-4268-B6E0-769FD075286D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{44A5B308-0870-4268-B6E0-769FD075286D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{44A5B308-0870-4268-B6E0-769FD075286D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1BF853DF-605A-4DC4-9DBF-22D64F8F3CAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1BF853DF-605A-4DC4-9DBF-22D64F8F3CAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1BF853DF-605A-4DC4-9DBF-22D64F8F3CAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1BF853DF-605A-4DC4-9DBF-22D64F8F3CAA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,5 +1,7 @@
 ﻿using System.Windows;
+using System.Windows.Input;
 using AwaitableEventDemo.ViewModels;
+using Utilities;
 
 namespace AwaitableEventDemo.Views
 {
@@ -19,9 +21,14 @@ namespace AwaitableEventDemo.Views
         #region Constructor
         public MainWindow()
         {
+            this.CloseCommand = new Command(_ => this.Close());
             DataContext = new MainViewModel();
             InitializeComponent();
         }
+        #endregion
+
+        #region Commands
+        public ICommand CloseCommand { get; }
         #endregion
 
         #region Properties
@@ -34,7 +41,7 @@ namespace AwaitableEventDemo.Views
 
                 DataContext.StartCall += (s, e) => Dispatcher.BeginInvoke(new PrimeDelegate(() =>
                 {
-                    this.progressIndicator = new Window() { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+                    this.progressIndicator = new BusyWindow() { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
                     this.progressIndicator.ShowDialog();
                 }));
 

@@ -4,16 +4,76 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AwaitableEventDemo.Views"
+        xmlns:funnyControls="clr-namespace:Utilities.UI.FunnyControls;assembly=Utilities.UI"
+        WindowStyle="None"
+        Background="Transparent"
+        AllowsTransparency="True"
+        x:Name="_this"
         mc:Ignorable="d"
-        Title="Awaitable event demo" Height="450" Width="800">
+        Title="Awaitable event demo" Height="400" Width="800">
+    <Window.Resources>
+        <LinearGradientBrush  x:Key="BorderBrushVertical" StartPoint="0,0.5"
+                                     EndPoint="1.0,0.5">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.7" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <LinearGradientBrush  x:Key="BorderBrushHorizontalTop" StartPoint="0.5,0"
+                                     EndPoint="0.5,1.0">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="DarkGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.3" />
+                <GradientStop Color="LightGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <LinearGradientBrush  x:Key="BorderBrushHorizontalBottom" StartPoint="0.5,0"
+                                     EndPoint="0.5,1.0">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.7" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <RadialGradientBrush  x:Key="BorderBrushCorner" GradientOrigin="0.5,0.5"
+                                     Center="0.5,0.5"
+                                     RadiusX="0.5" RadiusY="0.5">
+            <RadialGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0.52" />
+                <GradientStop Color="Gray"      Offset="0.85" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </RadialGradientBrush.GradientStops>
+        </RadialGradientBrush>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="36"/>
+            <RowDefinition Height="24"/>
         </Grid.RowDefinitions>
-        <ItemsControl Grid.Row="0" ItemsSource="{Binding Boxes}">
+        <Canvas Grid.Row="0" Grid.RowSpan="4"  
+                Background="Transparent">
+            <Ellipse Width="100" Height="100"  StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Right="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Right="0" Canvas.Bottom="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Bottom="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Line X1="0"   X2="0"     Y1="50" Y2="350" StrokeThickness="24" Stroke="{StaticResource BorderBrushVertical}" FlowDirection="RightToLeft"></Line>
+            <Line X1="788" X2="788"   Y1="50" Y2="350" StrokeThickness="24" Stroke="{StaticResource BorderBrushVertical}" ></Line>
+            <Line X1="50"  X2="750"   Y1="12" Y2="12" StrokeThickness="24" Stroke="{StaticResource BorderBrushHorizontalTop}" ></Line>
+            <Line X1="50"  X2="750"   Y1="388" Y2="388" StrokeThickness="24" Stroke="{StaticResource BorderBrushHorizontalBottom}" ></Line>
+            <Rectangle Width="752" Height="300" Fill="LightGray" Canvas.Left="24" Canvas.Top="50"></Rectangle>
+            <Rectangle Width="700" Height="352" Fill="LightGray" Canvas.Left="50" Canvas.Top="24"></Rectangle>
+        </Canvas>
+        <funnyControls:EllipseButton Grid.Row="0" HorizontalAlignment="Right"
+                                     Margin="3" 
+                                     DataContext="{Binding ElementName=_this}" 
+                                     Command="{Binding CloseCommand}"               
+                                     Width="32" Height="32" Foreground="Black" Content="X"/>
+        <ItemsControl Margin="40,0,32,0" Grid.Row="1" ItemsSource="{Binding Boxes}" >
             <ItemsControl.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate >
                     <local:BoxView/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
@@ -23,12 +83,13 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <StackPanel Grid.Row="1" Orientation="Horizontal">
-            <Button Content="Add box" Command="{Binding AddBoxCommand}" Width="64"/>
-            <Button Content="Add async box" Command="{Binding AddAsyncBoxCommand}" Width="96"/>
-            <Button Content="Call everyone" Command="{Binding CallEveryOneCommand}"  Width="128"/>
-            <Button Content="Call everyone async" Command="{Binding CallEveryOneAsyncCommand}" Width="128"/>
-            <Button Content="Clear all" Command="{Binding ClearAllCommand}" Width="96"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <funnyControls:EllipseButton Margin="3" Command="{Binding AddBoxCommand}"              Width="80" Foreground="Black" Content="Add box"/>
+            <funnyControls:EllipseButton Margin="3" Command="{Binding AddAsyncBoxCommand}"         Width="112" Foreground="Black" Content="Add async box"/>
+            <funnyControls:EllipseButton Margin="3" Command="{Binding CallEveryOneCommand}"        Width="112" Foreground="Black" Content="Call everyone"/>
+            <funnyControls:EllipseButton Margin="3" Command="{Binding CallEveryOneAsyncCommand}"   Width="154" Foreground="Black" Content="Call everyone async"/>
+            <funnyControls:EllipseButton Margin="3" Command="{Binding ClearAllCommand}"            Width="64" Foreground="Black" Content="Clear all"/>
+
         </StackPanel>
     </Grid>
 </Window>
