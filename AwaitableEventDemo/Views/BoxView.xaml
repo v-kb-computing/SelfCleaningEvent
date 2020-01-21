@@ -12,21 +12,16 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         
-        <!--<Ellipse 
-        <ProgressBar Grid.Row="0" 
-                     Maximum="{Binding ResponseMaxCount, Mode=OneTime}" 
-                     Value  ="{Binding ResponsePropgress, Mode=OneWay}"/>-->
-
         <Ellipse  Grid.Row="1" StrokeThickness="0">
                 <Ellipse.Fill>
                     <RadialGradientBrush GradientOrigin="0.5,0.5"
                                          Center="0.5,0.5"
                                          RadiusX="0.5" RadiusY="0.5">
                         <RadialGradientBrush.GradientStops>
-                            <GradientStop Color="Red"       Offset="0.0" />
-                            <GradientStop Color="Orange"    Offset="{Binding Completeness}" />
-                            <GradientStop Color="DarkGray"  Offset="{Binding Completeness}" />
-                            <GradientStop Color="Gray"      Offset="1" />
+                            <GradientStop Color="Black"       Offset="0.0" />
+                            <GradientStop Color="DarkGray"    Offset="{Binding Completeness}" />
+                            <GradientStop Color="Silver"      Offset="{Binding Completeness}" />
+                            <GradientStop Color="Silver"      Offset="1" />
                     </RadialGradientBrush.GradientStops>
                     </RadialGradientBrush>
                 </Ellipse.Fill>

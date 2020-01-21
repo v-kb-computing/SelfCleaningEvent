@@ -1,0 +1,36 @@
+﻿<Window x:Class="AwaitableEventDemo.Views.RaiseSyncHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AwaitableEventDemo.Views"
+        mc:Ignorable="d"
+        WindowStyle="ToolWindow"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight" 
+        Title="SelfCleanableEventHost.Raise(...)">
+    <Grid>
+        <TextBlock Margin="5">
+            <LineBreak/>
+            Task SelfCleanableEventHost.Raise(...) invokes subscribers of SelfCleanableEventHost.Event  
+            <LineBreak/>
+            and SelfCleanableEventHost.EventAsync in the order of subscribtion and awaits for the completion (see unit tests).
+            <LineBreak/>
+            <LineBreak/>
+            The classical handlers (those of SelfCleanableEventHost.Event) in this application are blocking. 
+            <LineBreak/>
+            So thei are executed one after another.
+            <LineBreak/>
+            <LineBreak/>
+            Invokations of awaitable handlers (those of SelfCleanableEventHost.EventAsync) in this application are async. 
+            <LineBreak/>
+            So the return instantly and run in parallel. 
+            <LineBreak/>
+            <LineBreak/>
+            Task objects returned from the awaitable handlers, are combined in a when-all task. 
+            <LineBreak/>
+            After all invocations are called, the whenn-all task is awaited before the method returns. 
+            <LineBreak/>
+        </TextBlock>
+    </Grid>
+</Window>

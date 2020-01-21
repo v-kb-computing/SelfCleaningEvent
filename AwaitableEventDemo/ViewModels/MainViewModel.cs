@@ -122,11 +122,8 @@ namespace AwaitableEventDemo.ViewModels
             Task.Run(() =>
             {
                 this.StartCall?.Invoke(this, EventArgs.Empty);
-
                 this.callEveryOneEventHost.Raise(EventArgs.Empty);
-
                 this.EndCall?.Invoke(this, EventArgs.Empty);
-
             });
         }
 

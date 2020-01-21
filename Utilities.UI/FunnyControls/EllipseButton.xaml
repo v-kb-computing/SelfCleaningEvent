@@ -69,7 +69,6 @@
                     </VisualStateGroup>
                 </VisualStateManager.VisualStateGroups>
                 <Ellipse x:Name="backgroundElement" Fill="{TemplateBinding Background}" Stroke="DarkGray" />
-                <Label Content ="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Grid>
         </ControlTemplate>

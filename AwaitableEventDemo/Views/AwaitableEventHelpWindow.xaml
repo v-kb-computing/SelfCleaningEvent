@@ -1,0 +1,32 @@
+﻿<Window x:Class="AwaitableEventDemo.Views.AwaitableEventHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AwaitableEventDemo.Views"
+        mc:Ignorable="d"
+        WindowStyle="ToolWindow"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight" 
+        Title="Func&lt;object, T, Task&gt; SelfCleanableEventHost.EventAsync">
+    <Grid>
+        <TextBlock Margin="5">
+            An awaitable event of type Func&lt;object, T, Task&gt;.
+            <LineBreak/>
+            This event's handler in this application is async and durable.  
+            <LineBreak/>
+            <LineBreak/>
+            SelfCleanableEventHost.Raise(...) invokes such handlers one after another 
+            <LineBreak/>
+             and then awaits for the retruned tasks in the meaning of when-all.
+            <LineBreak/>
+            <LineBreak/>
+            Task SelfCleanableEventHost.RaiseAsync(...) invokes such handlers one after another 
+            <LineBreak/>
+            and returns instantly (if they are async). The returned task is the when-all-task of all async handlers.
+            <LineBreak/>
+            <LineBreak/>
+            In the both cases, the async handlers of SelfCleanableEventHost.EventAsync run in parallel.
+        </TextBlock>
+    </Grid>
+</Window>

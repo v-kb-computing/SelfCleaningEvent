@@ -1,0 +1,36 @@
+﻿<Window x:Class="AwaitableEventDemo.Views.RaiseAsyncHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AwaitableEventDemo.Views"
+        mc:Ignorable="d"
+        WindowStyle="ToolWindow"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight" 
+        Title="SelfCleanableEventHost.RaiseAsync(...)">
+    <Grid>
+        <TextBlock Margin="5">
+            <LineBreak/>
+            Task SelfCleanableEventHost.RaiseAsync(...) invokes subscribers of SelfCleanableEventHost.Event  
+            <LineBreak/>
+            and SelfCleanableEventHost.EventAsync in the order of subscribtion.
+            <LineBreak/>
+            <LineBreak/>
+            Invocations of classical subscribers (those of SelfCleanableEventHost.Event) in this application are blocking. 
+            <LineBreak/>
+            So they are executed one after another.
+            <LineBreak/>
+            <LineBreak/>
+            Invocations of the awaitable subscribers (those of SelfCleanableEventHost.EventAsync)in ths application return instantly. 
+            <LineBreak/>
+            Task objects returned from the awaitable handlers, are combined in a when-all task which this method returns to the callier.
+            <LineBreak/>
+            This is then up to the caller to await for this task or not. 
+            <LineBreak/>
+            <LineBreak/>
+            In this application the caller of SelfCleanableEventHost.RaiseAsync(...) doesn't await for the returned task.
+        </TextBlock>
+
+    </Grid>
+</Window>

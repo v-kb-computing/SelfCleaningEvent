@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Input;
 using AwaitableEventDemo.ViewModels;
 using Utilities;
@@ -22,6 +23,12 @@ namespace AwaitableEventDemo.Views
         public MainWindow()
         {
             this.CloseCommand = new Command(_ => this.Close());
+
+            this.HelpClasscSubscriberCommand    = new Command(_ => this.ShowHelpClasscSubscriber());
+            this.HelpAwaitableSubscriberCommand = new Command(_ => this.ShowHelpAwaitableSubscriber());
+            this.HelpRaiseSyncCommand           = new Command(_ => this.ShowHelpRaiseSync());
+            this.HelpRaiseAsyncCommand          = new Command(_ => this.ShowHelpRaiseAsync());
+
             DataContext = new MainViewModel();
             InitializeComponent();
         }
@@ -29,6 +36,10 @@ namespace AwaitableEventDemo.Views
 
         #region Commands
         public ICommand CloseCommand { get; }
+        public ICommand HelpClasscSubscriberCommand { get; }
+        public ICommand HelpAwaitableSubscriberCommand { get; }
+        public ICommand HelpRaiseSyncCommand { get; }
+        public ICommand HelpRaiseAsyncCommand { get; }
         #endregion
 
         #region Properties
@@ -50,6 +61,32 @@ namespace AwaitableEventDemo.Views
                     this.progressIndicator.Close();
                 }));
             }
+        }
+        #endregion
+
+        #region Methods
+        private void ShowHelpRaiseAsync()
+        {
+            var help = new RaiseAsyncHelpWindow { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            help.ShowDialog();
+        }
+
+        private void ShowHelpRaiseSync()
+        {
+            var help = new RaiseSyncHelpWindow { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            help.ShowDialog();
+        }
+
+        private void ShowHelpAwaitableSubscriber()
+        {
+            var help = new AwaitableEventHelpWindow { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner }; ;
+            help.ShowDialog();
+        }
+
+        private void ShowHelpClasscSubscriber()
+        {
+            var help = new ClassicEventHelpWindow { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner }; ;
+            help.ShowDialog();
         }
         #endregion
     }

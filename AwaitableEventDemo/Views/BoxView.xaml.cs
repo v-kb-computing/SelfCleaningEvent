@@ -33,7 +33,7 @@ namespace AwaitableEventDemo.Views
                 switch (DataContext)
                 {
                     case BoxViewModelSync _: BackgroundEllipse.Stroke = Brushes.DarkOrchid; break;
-                    default:                 BackgroundEllipse.Stroke = Brushes.DarkGreen; break;
+                    default:                 BackgroundEllipse.Stroke = Brushes.OrangeRed; break;
                 }
             };
         }

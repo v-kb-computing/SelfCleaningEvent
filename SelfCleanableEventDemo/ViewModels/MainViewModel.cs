@@ -19,6 +19,7 @@ namespace SelfCleanableEventDemo.ViewModels
     {
         #region Fields & Constants
         private int respondingBoxes;
+        private int deadBoxes;
         private SelfCleanableEventHost<MainViewModel> callEveryOneEventHost = new SelfCleanableEventHost<MainViewModel>();
         private NativeEventHost<MainViewModel> callEveryOneNativeEventHost = new NativeEventHost<MainViewModel>();
         private bool isSelfCleanable = true;
@@ -33,9 +34,10 @@ namespace SelfCleanableEventDemo.ViewModels
         {
             this.Boxes = new ObservableCollection<BoxViewModel>();
 
-            this.AddBoxCommand = new Command(_ => OnAddBox());
-            this.CallEveryOneCommand = new Command(_ => OnCallEveryOne());
-            this.ClearAllCommand = new Command(_ => OnClearAll());
+            this.AddBoxCommand          = new Command(_ => OnAddBox(false));
+            this.AddAsyncBoxCommand     = new Command(_ => OnAddBox(true));
+            this.CallEveryOneCommand    = new Command(_ => OnCallEveryOne());
+            this.ClearAllCommand        = new Command(_ => OnClearAll());
         }
         #endregion
 
@@ -45,26 +47,38 @@ namespace SelfCleanableEventDemo.ViewModels
         /// The event occures on <see cref="CallEveryOneCommand"/> and reslts in counting all its subscribers (including "dead" ones)
         /// in <see cref="RespondingBoxes"/>.
         /// </summary>
-        public event EventHandler<MainViewModel> CallEveryOne
+        public event EventHandler<MainViewModel> CallEveryOneSelfCleanable
         {
             add
             {
-                if (this.IsSelfCleanable)
-                {
-                    this.callEveryOneEventHost.Event += value;
-                }
-                else
-                {
-                    this.callEveryOneNativeEventHost.Event += value;
-                }
+                this.callEveryOneEventHost.Event += value;
             }
             remove //never called
             {
                 this.callEveryOneEventHost.Event -= value;
+            }
+        }
+        /// <summary>
+        /// The memory leak provocator. Short-life instances of <see cref="BoxViewModel"/> subcride for this event and never unsubscribe.
+        /// The event occures on <see cref="CallEveryOneCommand"/> and reslts in counting all its subscribers (including "dead" ones)
+        /// in <see cref="RespondingBoxes"/>.
+        /// </summary>
+        public event EventHandler<MainViewModel> CallEveryOneNative
+        {
+            add
+            {
+                this.callEveryOneNativeEventHost.Event += value;
+            }
+            remove //never called
+            {
                 this.callEveryOneNativeEventHost.Event -= value;
             }
         }
-        #endregion
+        /// <summary>
+        /// Accures after invocation of <see cref="CallEveryOneNative"/> and <see cref="CallEveryOneSelfCleanable"/>.
+        /// </summary>
+        public event EventHandler<MainViewModel> CallEnded;
+    #endregion
 
         #region Commands
         /// <summary>
@@ -73,7 +87,12 @@ namespace SelfCleanableEventDemo.ViewModels
         public ICommand AddBoxCommand { get; }
 
         /// <summary>
-        /// Raises <see cref="CallEveryOne"/>.
+        /// Adds a new instance of <see cref="BoxViewModel"/> to <see cref="Boxes"/>.
+        /// </summary>
+        public ICommand AddAsyncBoxCommand { get; }
+
+        /// <summary>
+        /// Raises <see cref="CallEveryOneSelfCleanable"/>.
         /// </summary>
         public ICommand CallEveryOneCommand { get; }
 
@@ -85,20 +104,21 @@ namespace SelfCleanableEventDemo.ViewModels
 
         #region Properties
         /// <summary>
-        /// Gets or sets the flag indicating that the sel-cleanable event handler is used
-        /// </summary>
-        public bool IsSelfCleanable
-        {
-            get => this.isSelfCleanable;
-            set => this.SetProperty(ref this.isSelfCleanable, value);
-        }
-        /// <summary>
-        /// Gets or sets the number of instances, responding to <see cref="CallEveryOne"/> event.
+        /// Gets or sets the number of instances, responding to <see cref="CallEveryOneSelfCleanable"/>  and <see cref="CallEveryOneNative"/> events.
         /// </summary>
         public int RespondingBoxes
         {
             get => this.respondingBoxes;
             set => this.SetProperty(ref this.respondingBoxes, value);
+        }
+        /// <summary>
+        /// Gets or sets the number of instances, responding to <see cref="CallEveryOneSelfCleanable"/> and <see cref="CallEveryOneNative"/> events.
+        /// which are not supposet to.
+        /// </summary>
+        public int DeadBoxes
+        {
+            get => this.deadBoxes;
+            set => this.SetProperty(ref this.deadBoxes, value);
         }
         /// <summary>
         /// Short-life view models
@@ -107,9 +127,9 @@ namespace SelfCleanableEventDemo.ViewModels
         #endregion
 
         #region Methods
-        private void OnAddBox()
+        private void OnAddBox(bool isSelfCleanable)
         {
-            var newBox = new BoxViewModel(this) { IsSelfCleaned = IsSelfCleanable };
+            var newBox = new BoxViewModel(this, isSelfCleanable) ;
             newBox.RemoveMe += (s, e) =>
             {
                 this.Boxes.Remove(e);
@@ -123,8 +143,10 @@ namespace SelfCleanableEventDemo.ViewModels
         {
             GC.Collect();//this is a memory leak demostrator, that's why
             this.RespondingBoxes = 0;
+            this.DeadBoxes = 0;
             this.callEveryOneEventHost.Raise(this);
             this.callEveryOneNativeEventHost.Raise(this);
+            this.CallEnded?.Invoke(this, this);
         }
 
         private void OnClearAll()

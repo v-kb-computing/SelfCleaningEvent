@@ -4,17 +4,103 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SelfCleanableEventDemo.Views"
+        xmlns:funnyControls="clr-namespace:Utilities.UI.FunnyControls;assembly=Utilities.UI"
         mc:Ignorable="d"
-        Title="Self-cleanable event demo" Height="450" Width="800"
+        WindowStyle="None"
+        Background="Transparent"
+        AllowsTransparency="True"
+        x:Name="_this"
+
+        Title="Self-cleanable event demo" Height="400" Width="800"
         DataContext="{StaticResource MainViewModel}">
+    <Window.Resources>
+        <LinearGradientBrush  x:Key="BorderBrushVertical" StartPoint="0,0.5"
+                                     EndPoint="1.0,0.5">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.7" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <LinearGradientBrush  x:Key="BorderBrushHorizontalTop" StartPoint="0.5,0"
+                                     EndPoint="0.5,1.0">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="DarkGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.3" />
+                <GradientStop Color="LightGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <LinearGradientBrush  x:Key="BorderBrushHorizontalBottom" StartPoint="0.5,0"
+                                     EndPoint="0.5,1.0">
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0" />
+                <GradientStop Color="Gray"      Offset="0.7" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+        <RadialGradientBrush  x:Key="BorderBrushCorner" GradientOrigin="0.5,0.5"
+                                     Center="0.5,0.5"
+                                     RadiusX="0.5" RadiusY="0.5">
+            <RadialGradientBrush.GradientStops>
+                <GradientStop Color="LightGray" Offset="0.52" />
+                <GradientStop Color="Gray"      Offset="0.85" />
+                <GradientStop Color="DarkGray" Offset="1.0" />
+            </RadialGradientBrush.GradientStops>
+        </RadialGradientBrush>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="42"/>
+            <RowDefinition Height="24"/>
         </Grid.RowDefinitions>
-        <ItemsControl Grid.Row="0" ItemsSource="{Binding Boxes}">
+        <Canvas Grid.Row="0" Grid.RowSpan="6"  
+                Background="Transparent">
+            <Ellipse Width="100" Height="100"  StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Right="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Right="0" Canvas.Bottom="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Ellipse Width="100" Height="100" Canvas.Bottom="0" StrokeThickness="24" Stroke="{StaticResource BorderBrushCorner}"  Fill="LightGray"/>
+            <Rectangle Width="752" Height="300" Fill="LightGray" Canvas.Left="24" Canvas.Top="50"></Rectangle>
+            <Rectangle Width="700" Height="352" Fill="LightGray" Canvas.Left="50" Canvas.Top="24"></Rectangle>
+            <Line X1="0"   X2="0"     Y1="50" Y2="350" StrokeThickness="24" Stroke="{StaticResource BorderBrushVertical}" FlowDirection="RightToLeft"></Line>
+            <Line X1="788" X2="788"   Y1="50" Y2="350" StrokeThickness="24" Stroke="{StaticResource BorderBrushVertical}" ></Line>
+            <Line X1="50"  X2="750"   Y1="12" Y2="12" StrokeThickness="24" Stroke="{StaticResource BorderBrushHorizontalTop}" ></Line>
+            <Line X1="50"  X2="750"   Y1="388" Y2="388" StrokeThickness="24" Stroke="{StaticResource BorderBrushHorizontalBottom}" ></Line>
+        </Canvas>
+        <funnyControls:EllipseButton Grid.Row="0" HorizontalAlignment="Right"
+                                     Margin="3" 
+                                     DataContext="{Binding ElementName=_this}" 
+                                     Command="{Binding CloseCommand}"               
+                                     Width="32" Height="32" Foreground="Black" Content="X"/>
+        <TextBlock Grid.Row="0" Text="Self-cleanable event demostrator" Foreground="Black" 
+                   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   FontSize="24"
+                   >
+            <TextBlock.Effect>
+                <DropShadowEffect ShadowDepth="4" Direction="330" Color="Gray" Opacity="0.5" BlurRadius="4"/>
+            </TextBlock.Effect>
+        </TextBlock>
+
+        <StackPanel Grid.Row="1"  Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Foreground="Black" Text="Add/remove items with"/>
+                <TextBlock Foreground="DarkOrchid" Text=" native " FontWeight="Bold"/>
+                <TextBlock Foreground="Black" Text="and"/>
+                <TextBlock Foreground="OrangeRed" Text=" self-cleanable" FontWeight="Bold"/>
+                <TextBlock Foreground="Black" Text=" event subscription"/>
+            </StackPanel>
+            <TextBlock Foreground="Black"  VerticalAlignment="Top">
+                and click [Call everyone] to see, how many items remain subscribed.                
+                <LineBreak/>
+                Also observe memory usage.
+            </TextBlock>
+        </StackPanel>
+        <ItemsControl Margin="40,0,32,0" Grid.Row="3" ItemsSource="{Binding Boxes}" >
             <ItemsControl.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate >
                     <local:BoxView/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
@@ -24,13 +110,46 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <StackPanel Grid.Row="1" Orientation="Horizontal">
-            <ToggleButton Content="Self-cleanble" IsChecked="{Binding IsSelfCleanable}" Width="96" ToolTip="Toggles native/selfcleanable behaviour"/>
-            <Button Content="Add box" Command="{Binding AddBoxCommand}" Width="64"/>
-            <Button Content="Call everyone" Command="{Binding CallEveryOneCommand}" Width="128"/>
-            <Label Content="Responding: "/>
-            <Label Content="{Binding RespondingBoxes, Mode=OneWay}" Width="128"/>
-            <Button Content="Clear all" Command="{Binding ClearAllCommand}" Width="96"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
+            <funnyControls:EllipseButton Margin="3" Command="{Binding AddBoxCommand}" Width="160" Foreground="Black" >
+                <funnyControls:EllipseButton.Content>
+                    <TextBlock Text="Add item to native" Foreground="DarkOrchid" FontWeight="Medium">
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="4" Direction="330" Color="Gray" Opacity="0.5" BlurRadius="4"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </funnyControls:EllipseButton.Content>
+            </funnyControls:EllipseButton>
+            
+            <funnyControls:EllipseButton Margin="3" Command="{Binding AddAsyncBoxCommand}"         Width="196" Foreground="Black">
+                <funnyControls:EllipseButton.Content>
+                    <TextBlock Text="Add item to self-cleanable"  Foreground="OrangeRed" FontWeight="Medium">
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="4" Direction="330" Color="Gray" Opacity="0.5" BlurRadius="4"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </funnyControls:EllipseButton.Content>
+            </funnyControls:EllipseButton>
+            
+            <funnyControls:EllipseButton Margin="3" Command="{Binding CallEveryOneCommand}"        Width="112" Foreground="Black" >
+                <funnyControls:EllipseButton.Content>
+                    <TextBlock Text="Call everyone"  Foreground="Black" FontWeight="Medium">
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="4" Direction="330" Color="Gray" Opacity="0.5" BlurRadius="4"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </funnyControls:EllipseButton.Content>
+            </funnyControls:EllipseButton>
+
+            <funnyControls:EllipseButton Margin="3" Command="{Binding ClearAllCommand}"   Width="64" Foreground="Black">
+            <funnyControls:EllipseButton.Content>
+                    <TextBlock Text="Clear all"  Foreground="Black" FontWeight="Medium">
+                    <TextBlock.Effect>
+                        <DropShadowEffect ShadowDepth="4" Direction="330" Color="Gray" Opacity="0.5" BlurRadius="4"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+            </funnyControls:EllipseButton.Content>
+            </funnyControls:EllipseButton>
         </StackPanel>
     </Grid>
 </Window>
