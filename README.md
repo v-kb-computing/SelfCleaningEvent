@@ -1,0 +1,2 @@
+# SelfCleanableStuff
+SelfCleanable stuff

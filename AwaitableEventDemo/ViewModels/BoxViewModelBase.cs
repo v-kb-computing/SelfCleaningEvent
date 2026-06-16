@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
+
 using Utilities;
 
 namespace AwaitableEventDemo.ViewModels
@@ -43,14 +41,14 @@ namespace AwaitableEventDemo.ViewModels
         /// <summary>
         /// Gets or sets the response progress indicator
         /// </summary>
-        public int ResponsePropgress 
-        { 
+        public int ResponsePropgress
+        {
             get => this.responsePropgress;
             set
             {
                 this.SetProperty(ref this.responsePropgress, value);
                 this.Completeness = (double)this.ResponsePropgress / this.ResponseMaxCount;
-                if ( this.ResponsePropgress >= this.ResponseMaxCount)
+                if (this.ResponsePropgress >= this.ResponseMaxCount)
                 {
                     this.EndResponse?.Invoke(this, EventArgs.Empty);
                     this.autoEvent.Set();

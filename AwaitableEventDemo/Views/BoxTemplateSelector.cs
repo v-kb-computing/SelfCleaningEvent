@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AwaitableEventDemo.ViewModels;
+
 using System.Windows;
 using System.Windows.Controls;
-using AwaitableEventDemo.ViewModels;
 
 namespace AwaitableEventDemo.Views
 {
@@ -20,9 +16,9 @@ namespace AwaitableEventDemo.Views
         public override DataTemplate SelectTemplate(object item, DependencyObject container)
         {
             var elemnt = container as FrameworkElement;
-            switch(item)
+            switch (item)
             {
-                case BoxViewModelSync  _: return elemnt.FindResource("NormaBoxTemplate") as DataTemplate;
+                case BoxViewModelSync _: return elemnt.FindResource("NormaBoxTemplate") as DataTemplate;
                 case BoxViewModelAsync _: return elemnt.FindResource("AsyncBoxTemplate") as DataTemplate;
                 default: return base.SelectTemplate(item, container);
             }

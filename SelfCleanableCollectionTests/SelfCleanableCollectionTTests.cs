@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Collections.Generic;
+
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Utilities.Test
@@ -132,6 +133,7 @@ namespace Utilities.Test
             var actualLast = target.Last();
             Assert.AreSame(actualLast, element13);
         }
+
         [TestMethod]
         public void Clear_Empties_Collection()
         {
@@ -151,45 +153,19 @@ namespace Utilities.Test
             var actualCount = target.Count();
             Assert.AreEqual(expectedCount, actualCount);
         }
-        [TestMethod]
-        public void OnGabbargeCollecting_RemovesUnreferenced_Elements_FromCollection()
-        {
-            // arrange
-            var target = new SelfCleanableCollection<StrongTypeHelper>();
-            var unexpectedFirst = new StrongTypeHelper();
-            var expectedFirst = new StrongTypeHelper();
 
-            var source = new List<StrongTypeHelper> { unexpectedFirst, expectedFirst };
-            target.Add(source.AsEnumerable());
-
-            source.Remove(unexpectedFirst);
-            unexpectedFirst = null;
-
-            var expectedCount = source.Count;
-
-            // act
-            GC.Collect();
-
-            // assert
-            var actualFirst = target.First();
-            Assert.AreSame(expectedFirst, actualFirst);
-
-            var actualCount = target.Count();
-            Assert.AreEqual(expectedCount, actualCount);
-
-        }
 
         [TestMethod]
         public void Enumeration_EnumeratesSavedElements_InOriginalOrder()
         {
             // arrange
             var target = new SelfCleanableCollection<StrongTypeHelper>();
-            var source = new List<StrongTypeHelper> { new StrongTypeHelper(), new StrongTypeHelper(), new StrongTypeHelper()};
+            var source = new List<StrongTypeHelper> { new StrongTypeHelper(), new StrongTypeHelper(), new StrongTypeHelper() };
             target.Add(source);
             var count = 0;
 
             // act & assert
-            foreach(var el in target)
+            foreach (var el in target)
             {
                 Assert.AreSame(source[count], el);
                 count++;

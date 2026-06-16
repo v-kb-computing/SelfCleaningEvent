@@ -1,7 +1,7 @@
-﻿using System;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Utilities.Test
 {
@@ -116,7 +116,7 @@ namespace Utilities.Test
             target.RemoveAll(new StrongTypeHelper("whatever"));
 
             // assert
-            Assert.IsTrue(target.All(el=>el.Id.Contains(toKeep)));
+            Assert.IsTrue(target.All(el => el.Id.Contains(toKeep)));
         }
 
         [TestMethod]
@@ -126,11 +126,11 @@ namespace Utilities.Test
             var toRemove = "ToRemove";
             var toKeep = "ToKeep";
 
-            var expected1  = "1" + toKeep;
+            var expected1 = "1" + toKeep;
             var unexpected = "2" + toRemove;
-            var expected2  = "3" + toKeep;
-            var expected3  = "4" + toRemove;
-            var expected4  = "5" + toKeep;
+            var expected2 = "3" + toKeep;
+            var expected3 = "4" + toRemove;
+            var expected4 = "5" + toKeep;
 
             var target = new SelfCleanableCollection<StrongTypeHelper, WeekTypeHelper>(w => new StrongTypeHelper(w.Id),
                                                                                        s => new WeekTypeHelper(s.Id),
@@ -160,11 +160,11 @@ namespace Utilities.Test
             var toRemove = "ToRemove";
             var toKeep = "ToKeep";
 
-            var expected1  = "1" + toRemove;
-            var expected2  = "2" + toRemove;
-            var expected3  = "3" + toKeep;
+            var expected1 = "1" + toRemove;
+            var expected2 = "2" + toRemove;
+            var expected3 = "3" + toKeep;
             var unexpected = "4" + toRemove;
-            var expected4  = "5" + toKeep;
+            var expected4 = "5" + toKeep;
 
             var target = new SelfCleanableCollection<StrongTypeHelper, WeekTypeHelper>(w => new StrongTypeHelper(w.Id),
                                                                                        s => new WeekTypeHelper(s.Id),
@@ -256,9 +256,9 @@ namespace Utilities.Test
             // arrange
             var target = this.standardTarget;
 
-            var expected = new[]{ "x1", "c2", "e3", "f4", "r5" };
+            var expected = new[] { "x1", "c2", "e3", "f4", "r5" };
 
-            target.Add(expected.Select(el=> new StrongTypeHelper(el)));
+            target.Add(expected.Select(el => new StrongTypeHelper(el)));
 
             // act 
             var actual = target.Select(el => el.Id).ToArray();
@@ -273,7 +273,7 @@ namespace Utilities.Test
             // arrange
             var toSkeep = "e3";
             var toCreate = new[] { "x1", "c2", toSkeep, "f4", "r5" };
-            var expected = toCreate.Where(el=>el != toSkeep).ToArray();
+            var expected = toCreate.Where(el => el != toSkeep).ToArray();
 
             var target = new SelfCleanableCollection<StrongTypeHelper, WeekTypeHelper>(w => w.Id != toSkeep ? new StrongTypeHelper(w.Id) : null,
                                                                                        s => new WeekTypeHelper(s.Id),

@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Utilities.Test
 {
@@ -75,12 +74,12 @@ namespace Utilities.Test
             // arrange
             var target = new NotifyPropetyChanged();
             var expected = 10;
-            var actual= 8;
+            var actual = 8;
 
             target.PropertyChanged += (s, r) => Assert.AreEqual(expected, actual);
             // act
             target.SetProperty(ref actual, expected);
-            
+
             // assert
             Assert.AreEqual(expected, actual);
         }

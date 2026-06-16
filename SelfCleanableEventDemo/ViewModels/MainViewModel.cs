@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+
 using Utilities;
 
 namespace SelfCleanableEventDemo.ViewModels
@@ -22,7 +23,6 @@ namespace SelfCleanableEventDemo.ViewModels
         private int deadBoxes;
         private SelfCleanableEventHost<MainViewModel> callEveryOneEventHost = new SelfCleanableEventHost<MainViewModel>();
         private NativeEventHost<MainViewModel> callEveryOneNativeEventHost = new NativeEventHost<MainViewModel>();
-        private bool isSelfCleanable = true;
         #endregion
 
         #region Constructor
@@ -34,10 +34,10 @@ namespace SelfCleanableEventDemo.ViewModels
         {
             this.Boxes = new ObservableCollection<BoxViewModel>();
 
-            this.AddBoxCommand          = new Command(_ => OnAddBox(false));
-            this.AddAsyncBoxCommand     = new Command(_ => OnAddBox(true));
-            this.CallEveryOneCommand    = new Command(_ => OnCallEveryOne());
-            this.ClearAllCommand        = new Command(_ => OnClearAll());
+            this.AddBoxCommand = new Command(_ => OnAddBox(false));
+            this.AddAsyncBoxCommand = new Command(_ => OnAddBox(true));
+            this.CallEveryOneCommand = new Command(_ => OnCallEveryOne());
+            this.ClearAllCommand = new Command(_ => OnClearAll());
         }
         #endregion
 
@@ -78,7 +78,7 @@ namespace SelfCleanableEventDemo.ViewModels
         /// Accures after invocation of <see cref="CallEveryOneNative"/> and <see cref="CallEveryOneSelfCleanable"/>.
         /// </summary>
         public event EventHandler<MainViewModel> CallEnded;
-    #endregion
+        #endregion
 
         #region Commands
         /// <summary>
@@ -129,7 +129,7 @@ namespace SelfCleanableEventDemo.ViewModels
         #region Methods
         private void OnAddBox(bool isSelfCleanable)
         {
-            var newBox = new BoxViewModel(this, isSelfCleanable) ;
+            var newBox = new BoxViewModel(this, isSelfCleanable);
             newBox.RemoveMe += (s, e) =>
             {
                 this.Boxes.Remove(e);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Input;
+
 using Utilities;
 
 namespace SelfCleanableEventDemo.ViewModels
@@ -51,7 +52,7 @@ namespace SelfCleanableEventDemo.ViewModels
         private void CallMe(object sender, MainViewModel e)
         {
             e.RespondingBoxes++;
-            if( !e.Boxes.Contains(this) )
+            if (!e.Boxes.Contains(this))
             {
                 e.DeadBoxes++;
             }

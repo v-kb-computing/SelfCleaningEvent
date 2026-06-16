@@ -1,6 +1,8 @@
 ﻿using SelfCleanableEventDemo.ViewModels;
+
 using System.Windows;
 using System.Windows.Input;
+
 using Utilities;
 
 namespace SelfCleanableEventDemo.Views
@@ -29,7 +31,7 @@ namespace SelfCleanableEventDemo.Views
         #region Commands
         public ICommand CloseCommand { get; }
         #endregion
-        
+
         #region Properties
         public new MainViewModel DataContext
         {

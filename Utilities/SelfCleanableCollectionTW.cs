@@ -12,18 +12,18 @@ namespace Utilities
     /// <typeparam name="S">The type of the elements that are intended to be saved in the collection, the consumer's type.</typeparam>
     /// <typeparam name="W">The no-reference-counter counterpart of <typeparamref name="S"/>, that either is <see cref="WeakReference"/>/<see cref="WeakReference{T}"/>
     /// or saves some properties of <typeparamref name="S"/> as <see cref="WeakReference"/>. This is the type of the saved elements in the realty.</typeparam>
-    public class SelfCleanableCollection<S,W> : IEnumerable<S> where S : class
+    public class SelfCleanableCollection<S, W> : IEnumerable<S> where S : class
     {
         #region Fields & Constants
-        private readonly SelfCleanableCollectionEnumerator<S, W> enumerator;
+        private readonly SelfCleanableEnumerator<S, W> enumerator;
         #endregion
 
         #region Constructor
         /// <summary>
         /// Initialises an instance of <see cref="SelfCleanableCollection{T,W}"/>
         /// </summary>
-        /// <param name="toStrong">Transforms the dtored instance of type <typeparamref name="W"/> 
-        /// to an instance that consumer thought they have stored. If this funciton returns <c>null, 
+        /// <param name="toStrong">Transforms the stored instance of type <typeparamref name="W"/> 
+        /// to an instance that consumer thought they have stored. If this function returns <c>null</c>, 
         /// the related stored instance is skept when enumerating and removed from the collection</param>
         /// <param name="toWeak">Transforms the consumer-provided instance of type <typeparamref name="S"/> 
         /// to an instance that is stored in the collection.</param>
@@ -34,7 +34,7 @@ namespace Utilities
         /// <see cref="SelfCleanableCollection{S, W}.RemoveAll(S)"/>. </param>
         public SelfCleanableCollection(Func<W, S> toStrong, Func<S, W> toWeak, Func<S, W, bool> match)
         {
-            this.enumerator = new SelfCleanableCollectionEnumerator<S, W>(toStrong, toWeak, match);
+            this.enumerator = new SelfCleanableEnumerator<S, W>(toStrong, toWeak, match);
         }
         #endregion
 
@@ -117,5 +117,5 @@ namespace Utilities
 
         #endregion
         #endregion
-    }    
+    }
 }

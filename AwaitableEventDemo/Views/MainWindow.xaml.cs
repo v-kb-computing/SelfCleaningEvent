@@ -1,7 +1,8 @@
-﻿using System;
+﻿using AwaitableEventDemo.ViewModels;
+
 using System.Windows;
 using System.Windows.Input;
-using AwaitableEventDemo.ViewModels;
+
 using Utilities;
 
 namespace AwaitableEventDemo.Views
@@ -24,10 +25,10 @@ namespace AwaitableEventDemo.Views
         {
             this.CloseCommand = new Command(_ => this.Close());
 
-            this.HelpClasscSubscriberCommand    = new Command(_ => this.ShowHelpClasscSubscriber());
+            this.HelpClasscSubscriberCommand = new Command(_ => this.ShowHelpClasscSubscriber());
             this.HelpAwaitableSubscriberCommand = new Command(_ => this.ShowHelpAwaitableSubscriber());
-            this.HelpRaiseSyncCommand           = new Command(_ => this.ShowHelpRaiseSync());
-            this.HelpRaiseAsyncCommand          = new Command(_ => this.ShowHelpRaiseAsync());
+            this.HelpRaiseSyncCommand = new Command(_ => this.ShowHelpRaiseSync());
+            this.HelpRaiseAsyncCommand = new Command(_ => this.ShowHelpRaiseAsync());
 
             DataContext = new MainViewModel();
             InitializeComponent();

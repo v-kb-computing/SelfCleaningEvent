@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -10,6 +6,12 @@ using System.Windows.Media.Animation;
 
 namespace Utilities.UI.NotMyCode.Animations
 {
+    // Source - https://stackoverflow.com/a/29659723
+    // Posted by picosmos
+    // Retrieved 2026-06-16, License - CC BY-SA 3.0
+    // Modifications may have been made to this file. 
+    // See THIRD-PARTY-NOTICES or NOTICE file in the repository root for attribution and license details.
+
     public class BrushAnimation : AnimationTimeline
     {
         public override Type TargetPropertyType

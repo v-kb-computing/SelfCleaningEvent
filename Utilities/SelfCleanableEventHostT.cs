@@ -51,9 +51,11 @@ namespace Utilities
         #region Constructor
         public SelfCleanableEventHost()
         {
-            this.subscribers = new SelfCleanableCollection<StrongSubscriber, WeakSubscriber>(w => FromWeak(w), 
-                                                                                             s => FromStgrong(s),
-                                                                                             (s,w)=> s.Reference == w.Reference.Target && s.Method == w.Method);
+            this.subscribers = new SelfCleanableCollection<StrongSubscriber, WeakSubscriber>(w => ToStrong(w),
+                                                                                             s => ToWeak(s),
+                                                                                             (s, w) =>
+                                                                                                 s.Reference == w.Reference.Target &&
+                                                                                                 s.Method == w.Method);
         }
         #endregion
 
@@ -66,11 +68,11 @@ namespace Utilities
         /// </summary>
         public event Func<object, TEventArgs, Task> EventAsync
         {
-            add 
+            add
             {
                 AddInvocations(value.GetInvocationList());
             }
-            remove 
+            remove
             {
                 RemoveInvocations(value.GetInvocationList());
             }
@@ -124,7 +126,7 @@ namespace Utilities
                 foreach (var del in invocations.Where(el => el != null))
                 {
                     var target = del.Target;
-                    if (target != null)
+                    if (target != null)//is non-static
                     {
                         var toRemove = this.subscribers
                             .LastOrDefault(x =>
@@ -133,7 +135,7 @@ namespace Utilities
                         if (toRemove != null)
                             this.subscribers.RemoveLast(toRemove);
                     }
-                    else
+                    else//is static
                     {
                         var toRemove = this.subscribers.LastOrDefault(el => el.Method == del.GetMethodInfo());
                         if (toRemove != null)
@@ -146,19 +148,19 @@ namespace Utilities
             }
         }
 
-        private static StrongSubscriber FromWeak(WeakSubscriber wr)
+        private static StrongSubscriber ToStrong(WeakSubscriber wr)
         {
-            var @ref = wr.Reference.Target;
-            if (@ref != null)
+            var context = wr.Reference.Target;
+            if (context != null)
             {
-                return new StrongSubscriber(@ref, wr.Method);
+                return new StrongSubscriber(context, wr.Method);
             }
             else
             {
                 return null;
             }
         }
-        private static WeakSubscriber FromStgrong(StrongSubscriber sr)
+        private static WeakSubscriber ToWeak(StrongSubscriber sr)
         {
             return new WeakSubscriber(sr.Reference, sr.Method);
         }
@@ -212,10 +214,10 @@ namespace Utilities
                 snapshotStaticSubscribers = this.staticSubscribers.ToArray();
             }
             var tasks = new List<Task>();
-            foreach (var subscriber in snapshotSubscribers.Where(el=> el != null))
+            foreach (var subscriber in snapshotSubscribers.Where(el => el != null))
             {
-                object context;
-                if ((context = subscriber.Reference) != null)
+                var context = subscriber.Reference;
+                if (context != null)
                 {
                     Task ret = default;
                     if (!this.staticSubscribers.Contains(context))

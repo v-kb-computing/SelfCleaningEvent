@@ -2,7 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Windows.Threading;
+
 using Utilities;
 
 namespace AwaitableEventDemo.ViewModels
@@ -23,13 +23,13 @@ namespace AwaitableEventDemo.ViewModels
         {
             this.Boxes = new ObservableCollection<BoxViewModelBase>();
 
-            this.AddBoxCommand              = new Command(_ => OnAddBox());
-            this.AddAsyncBoxCommand         = new Command(_ => OnAddAsyncBox());
+            this.AddBoxCommand = new Command(_ => OnAddBox());
+            this.AddAsyncBoxCommand = new Command(_ => OnAddAsyncBox());
 
-            this.CallEveryOneCommand        = new Command( _=> OnCallEveryOne());
-            this.CallEveryOneAsyncCommand   = new Command( _=> OnCallEveryOneAsync());
+            this.CallEveryOneCommand = new Command(_ => OnCallEveryOne());
+            this.CallEveryOneAsyncCommand = new Command(_ => OnCallEveryOneAsync());
 
-            this.ClearAllCommand            = new Command(_ => OnClearAll());
+            this.ClearAllCommand = new Command(_ => OnClearAll());
         }
 
         #region Events
@@ -50,7 +50,7 @@ namespace AwaitableEventDemo.ViewModels
             {
                 this.callEveryOneEventHost.Event += value;
             }
-            remove 
+            remove
             {
                 this.callEveryOneEventHost.Event -= value;
             }
@@ -64,7 +64,7 @@ namespace AwaitableEventDemo.ViewModels
             {
                 this.callEveryOneEventHost.EventAsync += value;
             }
-            remove 
+            remove
             {
                 this.callEveryOneEventHost.EventAsync -= value;
             }
@@ -135,9 +135,9 @@ namespace AwaitableEventDemo.ViewModels
                 this.StartCall?.Invoke(this, EventArgs.Empty);
 
                 //This is intended as a demo objective.
-                #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
+#pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
                 this.callEveryOneEventHost.RaiseAsync(EventArgs.Empty);
-                #pragma warning restore CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
+#pragma warning restore CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
 
                 this.EndCall?.Invoke(this, EventArgs.Empty);
             });

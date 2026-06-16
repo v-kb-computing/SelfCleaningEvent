@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Utilities.Test
 {
@@ -45,7 +44,7 @@ namespace Utilities.Test
             var actual = 0;
             var expected = 1;
 
-            var target = new Command(null, _=> actual++ > 0);
+            var target = new Command(null, _ => actual++ > 0);
 
             // act
             target.CanExecute(null);
@@ -75,7 +74,7 @@ namespace Utilities.Test
             var actual = default(object);
             var expected = new object();
 
-            var target = new Command(null, p => (actual=p) != null);
+            var target = new Command(null, p => (actual = p) != null);
 
             // act
             target.CanExecute(expected);
@@ -105,7 +104,7 @@ namespace Utilities.Test
             var actual = 0;
             var expected = 1;
 
-            var target = new Command(_ => actual++ );
+            var target = new Command(_ => actual++);
 
             // act
             target.Execute(null);
